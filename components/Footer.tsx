@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
             <a
               href="tel:0226491618"
-              className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
+              className="inline-block bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
             >
               Call 022 649 1618
             </a>

@@ -113,7 +113,7 @@ export default function ServicePage({
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={PHONE_TEL}
-                  className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-600 text-white font-bold px-7 py-3.5 rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-7 py-3.5 rounded-lg transition-colors"
                 >
                   Call {PHONE_DISPLAY}
                 </a>

@@ -64,13 +64,13 @@ export default function QuoteForm({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor={`${idPrefix}-name`} className="block text-xs font-semibold text-stone-700 mb-1">
-              Name <span className="text-amber-600">*</span>
+              Name <span className="text-amber-700">*</span>
             </label>
             <input id={`${idPrefix}-name`} name="name" type="text" required autoComplete="name" className={fieldClass} />
           </div>
           <div>
             <label htmlFor={`${idPrefix}-phone`} className="block text-xs font-semibold text-stone-700 mb-1">
-              Phone <span className="text-amber-600">*</span>
+              Phone <span className="text-amber-700">*</span>
             </label>
             <input id={`${idPrefix}-phone`} name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={fieldClass} />
           </div>
@@ -120,13 +120,13 @@ export default function QuoteForm({
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full bg-amber-500 hover:bg-amber-400 active:bg-amber-600 disabled:opacity-60 text-white font-bold py-3.5 rounded-lg text-lg transition-colors shadow-md"
+          className="w-full bg-amber-500 hover:bg-amber-400 active:bg-amber-600 disabled:opacity-60 text-stone-950 font-bold py-3.5 rounded-lg text-lg transition-colors shadow-md"
         >
           {status === "loading" ? "Sending..." : "Get My Free Quote"}
         </button>
         <p className="text-sm text-stone-500 text-center">
           Usually same-day reply. Call Billy on{" "}
-          <a href={PHONE_TEL} className="text-amber-600 font-semibold hover:underline whitespace-nowrap">
+          <a href={PHONE_TEL} className="text-amber-700 font-semibold hover:underline whitespace-nowrap">
             {PHONE_DISPLAY}
           </a>
         </p>

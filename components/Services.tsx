@@ -140,7 +140,7 @@ export default function Services() {
         <div className="text-center mt-12">
           <Link
             href="/contact"
-            className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold px-10 py-4 rounded-lg text-lg transition-colors"
+            className="inline-block bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold px-10 py-4 rounded-lg text-lg transition-colors"
           >
             Get a Free Quote
           </Link>

@@ -112,7 +112,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="tel:0226491618"
-              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors whitespace-nowrap"
+              className="bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors whitespace-nowrap"
             >
               <span className="hidden sm:inline">Call </span>022 649 1618
             </a>

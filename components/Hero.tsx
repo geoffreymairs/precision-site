@@ -25,9 +25,10 @@ export default function Hero() {
           alt="CAT mini excavator grading a rural site with Hawke's Bay hills in the background"
           fill
           sizes="100vw"
-          quality={70}
+          quality={50}
           className="object-cover object-center"
           preload
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-stone-950/82" />
       </div>
@@ -64,7 +65,7 @@ export default function Hero() {
 
             <a
               href={PHONE_TEL}
-              className="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg text-lg sm:text-xl transition-colors shadow-lg shadow-amber-900/30"
+              className="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-stone-950 font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg text-lg sm:text-xl transition-colors shadow-lg shadow-amber-900/30"
             >
               <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}

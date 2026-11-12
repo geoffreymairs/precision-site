@@ -86,7 +86,7 @@ export default function WhyUs() {
               key={reason.title}
               className="flex gap-4 p-6 bg-stone-50 rounded-2xl border border-stone-100 hover:border-amber-200 hover:bg-amber-50/30 transition-colors"
             >
-              <div className="flex-shrink-0 w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center">
+              <div className="flex-shrink-0 w-12 h-12 bg-amber-500 text-stone-950 rounded-xl flex items-center justify-center">
                 {reason.icon}
               </div>
               <div>

@@ -170,7 +170,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white font-bold py-4 rounded-lg text-lg transition-colors"
+                  className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-stone-950 font-bold py-4 rounded-lg text-lg transition-colors"
                 >
                   {status === "loading" ? "Sending…" : "Send Message"}
                 </button>
