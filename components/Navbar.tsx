@@ -187,7 +187,7 @@ export default function Navbar() {
               <Link
                 href="/"
                 aria-current={pathname === "/" ? "page" : undefined}
-                className={`px-1 py-2.5 font-display font-extrabold uppercase tracking-tight text-lg transition-colors hover:text-amber-400 ${
+                className={`px-1 py-[clamp(2px,calc((100dvh_-_560px)/18),10px)] font-display font-extrabold uppercase tracking-tight text-lg transition-colors hover:text-amber-400 ${
                   pathname === "/" ? "text-amber-400" : "text-white"
                 }`}
                 onClick={() => setMobileOpen(false)}
@@ -197,13 +197,13 @@ export default function Navbar() {
 
               <div className="py-2">
                 <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">Services</p>
-                <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 border-t border-stone-800">
+                <ul className="flex flex-col border-t border-stone-800">
                   {serviceLinks.map((link) => (
                     <li key={link.href} className="border-b border-stone-800">
                       <Link
                         href={link.href}
                         aria-current={isActive(link.href) ? "page" : undefined}
-                        className={`flex items-center gap-2 px-1 py-2.5 text-[15px] leading-snug font-medium transition-colors hover:text-amber-400 ${
+                        className={`flex items-center gap-2 px-1 py-[clamp(2px,calc((100dvh_-_560px)/18),10px)] text-[15px] leading-snug font-medium transition-colors hover:text-amber-400 ${
                           isActive(link.href) ? "text-amber-400" : "text-stone-200"
                         }`}
                         onClick={() => setMobileOpen(false)}
@@ -224,7 +224,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className={`px-1 py-2.5 font-display font-extrabold uppercase tracking-tight text-lg transition-colors hover:text-amber-400 ${
+                  className={`px-1 py-[clamp(2px,calc((100dvh_-_560px)/18),10px)] font-display font-extrabold uppercase tracking-tight text-lg transition-colors hover:text-amber-400 ${
                     pathname === link.href ? "text-amber-400" : "text-white"
                   }`}
                   onClick={() => setMobileOpen(false)}
