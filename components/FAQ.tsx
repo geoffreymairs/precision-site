@@ -49,16 +49,16 @@ export default function FAQ({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="max-w-3xl mx-auto">
-        <p className="text-amber-600 text-sm font-semibold uppercase tracking-widest mb-2 text-center">
+        <p className="text-stone-900 text-sm font-bold uppercase tracking-[0.18em] mb-3 text-center">
           FAQ
         </p>
-        <h2 id="faq-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-8 text-center text-balance">
+        <h2 id="faq-heading" className="text-3xl sm:text-4xl font-black uppercase text-stone-950 mb-8 text-center text-balance">
           {heading}
         </h2>
         <div className="divide-y divide-stone-200 border-y border-stone-200">
           {items.map((f) => (
             <details key={f.q} className="group">
-              <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none font-semibold text-stone-900 hover:text-amber-600 transition-colors [&::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none font-semibold text-stone-900 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 transition-colors [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <svg
                   className="w-5 h-5 text-amber-500 flex-shrink-0 transition-transform group-open:rotate-45"

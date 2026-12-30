@@ -31,7 +31,7 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
   );
 }
 
-const linkClass = "text-amber-600 hover:text-amber-700 underline underline-offset-2";
+const linkClass = "text-stone-950 font-medium underline decoration-amber-500 decoration-2 underline-offset-2 hover:decoration-stone-950";
 
 export default function PrivacyPage() {
   return (
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
       <div className="bg-stone-100 border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-stone-500">
-            <Link href="/" className="hover:text-amber-600 transition-colors">
+            <Link href="/" className="hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 transition-colors">
               Home
             </Link>
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

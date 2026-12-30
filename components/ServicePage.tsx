@@ -37,13 +37,13 @@ export default function ServicePage({
       <div className="bg-stone-100 border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-stone-500">
-            <Link href="/" className="hover:text-amber-600 transition-colors">
+            <Link href="/" className="hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 transition-colors">
               Home
             </Link>
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-            <Link href="/#services" className="hover:text-amber-600 transition-colors">
+            <Link href="/#services" className="hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 transition-colors">
               Services
             </Link>
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -55,13 +55,13 @@ export default function ServicePage({
       </div>
 
       {/* Page hero with quote form */}
-      <div className="bg-stone-900 py-10 lg:py-14 px-4 sm:px-6 lg:px-8">
+      <div className="bg-stone-950 py-10 lg:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 lg:gap-12 items-center">
           <div>
             <p className="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-3">
               Napier · Hastings · Hawke&apos;s Bay
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 text-balance">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-white mb-4 text-balance">
               {heading ?? title}
             </h1>
             <p className="text-stone-300 text-lg max-w-2xl text-pretty">{subtitle}</p>
@@ -100,8 +100,8 @@ export default function ServicePage({
               <ul className="space-y-3 mb-10">
                 {bullets.map((point) => (
                   <li key={point} className="flex items-start gap-3">
-                    <span className="mt-1 w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center flex-shrink-0">
-                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <span className="mt-1 w-5 h-5 rounded-none bg-amber-500 flex items-center justify-center flex-shrink-0">
+                      <svg className="w-3 h-3 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                       </svg>
                     </span>
@@ -113,13 +113,13 @@ export default function ServicePage({
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={PHONE_TEL}
-                  className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-600 text-white font-bold px-7 py-3.5 rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-7 py-3.5 rounded-lg transition-colors"
                 >
                   Call {PHONE_DISPLAY}
                 </a>
                 <a
                   href="#quote"
-                  className="inline-flex items-center justify-center border-2 border-stone-200 hover:border-amber-400 hover:text-amber-600 text-stone-700 font-semibold px-7 py-3.5 rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center border-2 border-stone-200 hover:border-amber-400 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 text-stone-700 font-semibold px-7 py-3.5 rounded-lg transition-colors"
                 >
                   Get a Free Quote
                 </a>
@@ -156,20 +156,20 @@ export default function ServicePage({
       {/* CTA strip */}
       <div className="bg-amber-500 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">Ready to get started?</h2>
-          <p className="text-amber-50 mb-7 text-lg">
+          <h2 className="text-3xl sm:text-4xl font-black uppercase text-stone-950 mb-3">Ready to get started?</h2>
+          <p className="text-stone-900 mb-7 text-lg">
             Call Billy directly or send us a message and we&apos;ll get back to you quickly.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={PHONE_TEL}
-              className="inline-flex items-center justify-center bg-white text-amber-600 font-bold px-8 py-3.5 rounded-lg hover:bg-amber-50 transition-colors"
+              className="inline-flex items-center justify-center bg-stone-950 text-white font-bold px-8 py-3.5 rounded-lg hover:bg-stone-800 transition-colors"
             >
               Call {PHONE_DISPLAY}
             </a>
             <a
               href="#quote"
-              className="inline-flex items-center justify-center border-2 border-white text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-amber-600 transition-colors"
+              className="inline-flex items-center justify-center border-2 border-stone-950 text-stone-950 font-bold px-8 py-3.5 rounded-lg hover:bg-stone-950 hover:text-white transition-colors"
             >
               Get My Free Quote
             </a>
@@ -186,9 +186,9 @@ export default function ServicePage({
                 <Link
                   key={s.href}
                   href={s.href}
-                  className="flex items-center gap-2 bg-white border border-stone-200 hover:border-amber-400 hover:text-amber-600 text-stone-700 font-medium px-4 py-2.5 rounded-lg text-sm transition-colors"
+                  className="flex items-center gap-2 bg-white border border-stone-200 hover:border-amber-400 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 text-stone-700 font-medium px-4 py-2.5 rounded-lg text-sm transition-colors"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  <span className="w-1.5 h-1.5 rounded-none bg-amber-500" />
                   {s.label}
                 </Link>
               ))}

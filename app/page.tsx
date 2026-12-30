@@ -14,14 +14,14 @@ export default function HomePage() {
       <Hero />
 
       {/* CTA strip */}
-      <div className="bg-amber-500 py-5 px-4 sm:px-6 lg:px-8">
+      <div className="bg-amber-500 py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white font-semibold text-lg text-center sm:text-left">
+          <p className="font-display text-stone-950 font-extrabold uppercase text-lg sm:text-xl tracking-tight text-center sm:text-left text-balance">
             Free quotes, fast response across Napier, Hastings &amp; Hawke&apos;s Bay
           </p>
           <a
             href={PHONE_TEL}
-            className="flex-shrink-0 bg-white text-amber-600 hover:bg-amber-50 font-bold px-8 py-3 rounded-lg text-lg transition-colors shadow-sm whitespace-nowrap"
+            className="flex-shrink-0 bg-stone-950 text-white hover:bg-stone-800 font-bold px-8 py-3.5 rounded-lg text-lg transition-colors shadow-lg whitespace-nowrap"
           >
             Call {PHONE_DISPLAY}
           </a>

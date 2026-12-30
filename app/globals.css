@@ -2,16 +2,88 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-archivo);
+}
+
+/*
+  Construction-yellow accent. The existing site uses Tailwind's amber scale
+  everywhere, so re-tuning it here upgrades every page consistently.
+  The scale stays pure yellow (no brown). On light backgrounds, emphasis uses
+  black text on a yellow block (.mark-yellow) so it stays readable.
+*/
+@theme {
+  --color-amber-50: #fffbea;
+  --color-amber-100: #fff3c2;
+  --color-amber-200: #ffe68a;
+  --color-amber-300: #ffd84a;
+  --color-amber-400: #ffcd1f;
+  --color-amber-500: #ffc20e;
+  --color-amber-600: #f5b700;
+  --color-amber-700: #e6a800;
+
+  /* Hard-edged industrial look: square corners everywhere (rounded-full is kept for the circular logo). */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@utility mark-yellow {
+  background-color: var(--color-amber-500);
+  color: var(--color-stone-950);
+  padding: 0 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 body {
   background: #ffffff;
   color: #1c1917;
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  line-height: 1.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Dark, subtle scrollbar for the thumbnail strips so it blends into the black section */
