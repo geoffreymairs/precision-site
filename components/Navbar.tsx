@@ -13,6 +13,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dropdownClosed, setDropdownClosed] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -75,15 +76,20 @@ export default function Navbar() {
             </Link>
 
             {/* Services dropdown */}
-            <div className="relative group">
+            <div
+              className="relative group"
+              data-closed={dropdownClosed || undefined}
+              onMouseLeave={() => setDropdownClosed(false)}
+            >
               <button
                 type="button"
                 aria-haspopup="true"
+                onFocus={() => setDropdownClosed(false)}
                 className={`${linkBase} flex items-center gap-1 ${activeClass(pathname.startsWith("/services"))}`}
               >
                 Services
                 <svg
-                  className="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                  className="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 group-data-[closed]:!rotate-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -94,12 +100,16 @@ export default function Navbar() {
               </button>
 
               {/* Dropdown panel */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-data-[closed]:!invisible group-data-[closed]:!opacity-0 transition-all duration-200">
                 <div className="bg-stone-900 rounded-xl shadow-2xl shadow-black/40 ring-1 ring-stone-800 py-2 overflow-hidden">
                   {serviceLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
+                      onClick={(e) => {
+                        setDropdownClosed(true);
+                        e.currentTarget.blur();
+                      }}
                       className={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-stone-800 hover:text-amber-400 ${
                         isActive(link.href) ? "text-amber-400 bg-stone-800" : "text-stone-200"
                       }`}
