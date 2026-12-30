@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navServices as serviceLinks } from "@/lib/site";
+import ServicesMegaMenu from "@/components/ServicesMegaMenu";
 
 const linkBase =
   "relative px-3 py-2 rounded-md text-sm font-semibold uppercase tracking-wide transition-colors hover:text-amber-400";
@@ -70,14 +71,14 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main" className="hidden md:flex self-stretch items-center gap-1">
             <Link href="/" className={`${linkBase} ${activeClass(pathname === "/")}`}>
               Home
             </Link>
 
-            {/* Services dropdown */}
+            {/* Services mega menu; full header height so the pointer stays inside while moving to the panel */}
             <div
-              className="relative group"
+              className="group flex h-full items-center"
               data-closed={dropdownClosed || undefined}
               onMouseLeave={() => setDropdownClosed(false)}
             >
@@ -99,26 +100,15 @@ export default function Navbar() {
                 </svg>
               </button>
 
-              {/* Dropdown panel */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-data-[closed]:!invisible group-data-[closed]:!opacity-0 transition-all duration-200">
-                <div className="bg-stone-900 rounded-xl shadow-2xl shadow-black/40 ring-1 ring-stone-800 py-2 overflow-hidden">
-                  {serviceLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => {
-                        setDropdownClosed(true);
-                        e.currentTarget.blur();
-                      }}
-                      className={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-stone-800 hover:text-amber-400 ${
-                        isActive(link.href) ? "text-amber-400 bg-stone-800" : "text-stone-200"
-                      }`}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-sm bg-amber-500 flex-shrink-0" />
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
+              {/* Mega menu panel, positioned against the sticky header so it spans full width */}
+              <div className="absolute inset-x-0 top-full opacity-0 invisible -translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-data-[closed]:!invisible group-data-[closed]:!opacity-0 transition-all duration-200">
+                <ServicesMegaMenu
+                  isActive={isActive}
+                  onNavigate={(e) => {
+                    setDropdownClosed(true);
+                    e.currentTarget.blur();
+                  }}
+                />
               </div>
             </div>
 
