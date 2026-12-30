@@ -10,7 +10,7 @@ const drivewayImages = [
 ];
 
 export const metadata: Metadata = {
-  title: "Driveway Prep Napier & Hastings | Precision Digger Worx",
+  title: "Driveways Napier & Hastings | Precision Digger Worx",
   description:
     "Driveway excavation, base prep and compaction for concrete, gravel and chip seal driveways across Hawke's Bay. Free quotes, call 022 649 1618.",
   alternates: { canonical: "/services/driveways" },
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 export default function DrivewaysPage() {
   return (
     <ServicePage
-      jobType="Driveway prep"
-      title="Driveway Prep"
-      heading="Driveway Prep Napier & Hastings"
+      jobType="Driveways"
+      title="Driveways"
+      heading="Driveways Napier & Hastings"
       subtitle="Driveway excavation, base preparation and compaction for concrete, gravel and chip seal driveways across Hawke's Bay. Built right from the ground up so it lasts."
       image="/images/422f472a-27f3-40bb-9eb6-d2e7f8d7778a.jpg"
       imageAlt="Prepared driveway base with roller compactor at a residential property"
@@ -44,7 +44,7 @@ export default function DrivewaysPage() {
         "/services/digger-hire",
       )}
     >
-      <MiniGallery heading="Driveway Prep Projects" images={drivewayImages} />
+      <MiniGallery heading="Driveway Projects" images={drivewayImages} />
     </ServicePage>
   );
 }
