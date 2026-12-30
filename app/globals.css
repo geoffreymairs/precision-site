@@ -8,7 +8,8 @@
 /*
   Construction-yellow accent. The existing site uses Tailwind's amber scale
   everywhere, so re-tuning it here upgrades every page consistently.
-  amber-600/700 are darkened so they stay readable as text on white.
+  The scale stays pure yellow (no brown). On light backgrounds, emphasis uses
+  black text on a yellow block (.mark-yellow) so it stays readable.
 */
 @theme {
   --color-amber-50: #fffbea;
@@ -17,8 +18,8 @@
   --color-amber-300: #ffd84a;
   --color-amber-400: #ffcd1f;
   --color-amber-500: #ffc20e;
-  --color-amber-600: #8a6400;
-  --color-amber-700: #6b4d00;
+  --color-amber-600: #f5b700;
+  --color-amber-700: #e6a800;
 
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
@@ -36,6 +37,14 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+@utility mark-yellow {
+  background-color: var(--color-amber-500);
+  color: var(--color-stone-950);
+  padding: 0 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 body {

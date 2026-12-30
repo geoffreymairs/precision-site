@@ -143,7 +143,7 @@ export default function QuoteForm({
           </button>
           <p className="text-sm text-stone-500 text-center">
             Prefer to talk? Call Billy on{" "}
-            <a href={PHONE_TEL} className="text-stone-950 font-bold underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-amber-600 whitespace-nowrap">
+            <a href={PHONE_TEL} className="text-stone-950 font-bold underline decoration-amber-500 decoration-2 underline-offset-4 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 whitespace-nowrap">
               {PHONE_DISPLAY}
             </a>
           </p>

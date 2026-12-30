@@ -17,7 +17,7 @@ export default function ServiceExtras({ whyHeading, whyPoints, faqHeading, faqIt
     <>
       <section aria-labelledby="why-service-heading" className="bg-stone-50 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <p className="text-amber-600 text-sm font-semibold uppercase tracking-widest mb-2">Why choose us</p>
+          <p className="text-stone-900 text-sm font-semibold uppercase tracking-widest mb-2">Why choose us</p>
           <h2
             id="why-service-heading"
             className="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-6 text-balance"

@@ -44,11 +44,11 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left - details */}
           <div>
-            <p className="flex items-center gap-3 text-amber-600 text-sm font-bold uppercase tracking-[0.18em] mb-3"><span className="w-8 h-0.5 bg-amber-500" aria-hidden="true" />
+            <p className="flex items-center gap-3 text-stone-900 text-sm font-bold uppercase tracking-[0.18em] mb-3"><span className="w-8 h-0.5 bg-amber-500" aria-hidden="true" />
               Get in Touch
             </p>
             <h2 className="text-4xl sm:text-5xl font-black uppercase text-stone-950 mb-5 text-balance">
-              Talk to Us About <span className="text-amber-600">Your Project</span>
+              Talk to Us About <span className="mark-yellow">Your Project</span>
             </h2>
             <p className="text-stone-600 text-lg leading-relaxed mb-10">
               We provide expert digger services across Napier, Hastings, and the
@@ -65,7 +65,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-0.5">Phone</p>
-                  <a href="tel:0226491618" className="text-2xl font-black text-stone-950 hover:text-amber-600 transition-colors">
+                  <a href="tel:0226491618" className="text-2xl font-black text-stone-950 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 transition-colors">
                     022 649 1618
                   </a>
                   <p className="text-sm text-stone-500 mt-0.5">Call Billy directly</p>
@@ -80,7 +80,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-0.5">Email</p>
-                  <a href="mailto:precisiondiggerworx@gmail.com" className="text-stone-900 font-semibold hover:text-amber-600 transition-colors break-all">
+                  <a href="mailto:precisiondiggerworx@gmail.com" className="text-stone-900 font-semibold hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 transition-colors break-all">
                     precisiondiggerworx@gmail.com
                   </a>
                 </div>

@@ -83,12 +83,12 @@ export default function Services() {
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end mb-12 lg:mb-16">
           <div>
-            <p className="flex items-center gap-3 text-amber-600 text-sm font-bold uppercase tracking-[0.18em] mb-3">
+            <p className="flex items-center gap-3 text-stone-900 text-sm font-bold uppercase tracking-[0.18em] mb-3">
               <span className="w-8 h-0.5 bg-amber-500" aria-hidden="true" />
               What We Do
             </p>
             <h2 className="text-4xl sm:text-5xl font-black uppercase text-stone-950">
-                  Our <span className="text-amber-600">Services</span>
+                  Our <span className="mark-yellow">Services</span>
             </h2>
           </div>
           <p className="text-stone-600 text-lg leading-relaxed lg:pb-1 text-pretty">

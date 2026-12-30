@@ -51,7 +51,7 @@ export default function ThankYouPage() {
         {/* Back to home */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-stone-600 hover:text-amber-600 font-semibold transition-colors"
+          className="inline-flex items-center gap-2 text-stone-600 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 font-semibold transition-colors"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
