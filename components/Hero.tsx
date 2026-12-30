@@ -49,7 +49,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stone-950 to-transparent" />
       </div>
 
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16 lg:flex-1 lg:min-h-0 lg:flex lg:items-center lg:py-[3vh]">
+      <div className="w-full max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16 lg:flex-1 lg:min-h-0 lg:flex lg:items-center lg:py-[3vh]">
         <div className="w-full grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-12 items-center">
           <div className="animate-rise">
             <p className="inline-flex items-center gap-2 bg-amber-500/10 ring-1 ring-amber-500/40 text-amber-400 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] px-3 py-1.5 rounded-none mb-5">
@@ -118,7 +118,7 @@ export default function Hero() {
 
       {/* Trust indicators */}
       <div className="shrink-0 border-t border-stone-800 bg-stone-950/80 backdrop-blur-sm">
-        <ul className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4" aria-label="About Precision Digger Worx">
+        <ul className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4" aria-label="About Precision Digger Worx">
           {trustIndicators.map((item, i) => (
             <li
               key={item.label}

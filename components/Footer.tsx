@@ -42,7 +42,7 @@ function FooterCta() {
       aria-labelledby="footer-cta-heading"
       className="relative bg-stone-900"
     >
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+      <div className="relative max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 text-amber-400 font-bold uppercase text-xs tracking-[0.2em] mb-4">
             <span className="h-0.5 w-8 bg-amber-500" aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function Footer() {
     <>
       <FooterCta />
       <footer className="bg-stone-950 text-stone-400">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
             {/* Brand */}
             <div className="md:col-span-2 lg:col-span-5 lg:pr-8">
@@ -196,7 +196,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-stone-800/80 bg-black/30">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-stone-500 text-center md:text-left">
+          <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-stone-500 text-center md:text-left">
             <p className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
               <span>© {new Date().getFullYear()} Precision Digger Worx Ltd. All rights reserved.</span>
               <span aria-hidden="true" className="text-stone-700">|</span>
