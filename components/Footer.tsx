@@ -4,7 +4,7 @@ import { navServices as services } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-stone-950 text-stone-400">
+    <footer className="bg-stone-950 text-stone-400 border-t-4 border-amber-500">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {/* Brand */}
@@ -15,10 +15,10 @@ export default function Footer() {
                 alt="Precision Digger Worx logo"
                 width={44}
                 height={44}
-                className="rounded-full opacity-90"
+                className="rounded-full ring-2 ring-amber-500/80"
               />
               <div>
-                <p className="text-white font-bold leading-tight">Precision Digger Worx</p>
+                <p className="font-display text-white font-extrabold uppercase leading-tight">Precision Digger Worx</p>
                 <p className="text-stone-500 text-xs">Est. 2020</p>
               </div>
             </div>
@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
             <a
               href="tel:0226491618"
-              className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
+              className="inline-block bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-5 py-2.5 rounded-lg text-sm transition-colors"
             >
               Call 022 649 1618
             </a>
@@ -36,7 +36,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-semibold mb-4 uppercase text-xs tracking-widest">
+            <h3 className="text-amber-400 font-bold mb-4 uppercase text-xs tracking-[0.18em]">
               Services
             </h3>
             <ul className="space-y-2">
@@ -55,7 +55,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-semibold mb-4 uppercase text-xs tracking-widest">
+            <h3 className="text-amber-400 font-bold mb-4 uppercase text-xs tracking-[0.18em]">
               Contact
             </h3>
             <ul className="space-y-4 text-sm">
@@ -82,7 +82,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-stone-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-600">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
           <p>
             © {new Date().getFullYear()} Precision Digger Worx Ltd. All rights reserved.{" "}
             <span aria-hidden="true">·</span>{" "}

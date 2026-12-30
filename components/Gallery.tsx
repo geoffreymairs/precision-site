@@ -88,26 +88,30 @@ export default function Gallery() {
 
   return (
     <>
-      <section id="gallery" className="bg-stone-900 py-20 px-4 sm:px-6 lg:px-8">
+      <section id="gallery" className="scroll-mt-24 bg-stone-950 py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-2">
-              Our Work
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              Recent Projects
-            </h2>
-            <p className="text-stone-400 max-w-xl mx-auto text-lg">
-              Real jobs completed across Napier, Hastings, and the wider Hawke's Bay region.
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end mb-12 lg:mb-14">
+            <div>
+              <p className="flex items-center gap-3 text-amber-400 text-sm font-bold uppercase tracking-[0.18em] mb-3">
+                <span className="w-8 h-0.5 bg-amber-500" aria-hidden="true" />
+                Our Work
+              </p>
+              <h2 className="text-4xl sm:text-5xl font-black uppercase text-white">
+                Recent Projects
+              </h2>
+            </div>
+            <p className="text-stone-400 text-lg leading-relaxed lg:pb-1 text-pretty">
+              Real jobs completed across Napier, Hastings, and the wider Hawke&apos;s Bay region.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-[220px]">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-[180px] sm:auto-rows-[240px]">
             {galleryImages.map((img, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={() => setLightboxIndex(i)}
-                className={`relative overflow-hidden rounded-xl group cursor-zoom-in ${img.span}`}
+                className={`relative overflow-hidden rounded-lg group cursor-zoom-in ring-1 ring-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${img.span}`}
                 aria-label={`View larger: ${img.alt}`}
               >
                 <Image
@@ -115,25 +119,31 @@ export default function Gallery() {
                   alt={img.alt}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-colors duration-300 flex items-center justify-center">
-                  <svg
-                    className="w-10 h-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-lg"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-                      d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0zm-2 0h-8M11 7v8" />
-                  </svg>
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/10 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 transition-all duration-300">
+                  <span className="text-left text-white text-sm font-medium leading-snug line-clamp-2">{img.alt}</span>
+                  <span className="w-9 h-9 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center flex-shrink-0">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                  </span>
                 </div>
               </button>
             ))}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10">
+            <a
+              href="/gallery"
+              className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold uppercase tracking-wide px-8 py-3.5 rounded-lg transition-colors"
+            >
+              View Full Gallery
+            </a>
             <a
               href="#contact"
-              className="inline-block border-2 border-amber-400 text-amber-400 hover:bg-amber-500 hover:border-amber-500 hover:text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+              className="inline-flex items-center justify-center border-2 border-stone-700 text-white hover:border-amber-400 hover:text-amber-400 font-bold uppercase tracking-wide px-8 py-3.5 rounded-lg transition-colors"
             >
               Start Your Project
             </a>

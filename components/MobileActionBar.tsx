@@ -32,7 +32,7 @@ export default function MobileActionBar() {
         <a
           href="#quote"
           onClick={goToQuote}
-          className="flex items-center justify-center bg-amber-500 active:bg-amber-600 text-white font-bold py-3 rounded-lg"
+          className="flex items-center justify-center bg-amber-500 active:bg-amber-400 text-stone-950 font-bold py-3 rounded-lg"
         >
           Free Quote
         </a>

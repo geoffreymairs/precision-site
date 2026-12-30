@@ -49,10 +49,10 @@ export default function FAQ({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="max-w-3xl mx-auto">
-        <p className="text-amber-600 text-sm font-semibold uppercase tracking-widest mb-2 text-center">
+        <p className="text-amber-600 text-sm font-bold uppercase tracking-[0.18em] mb-3 text-center">
           FAQ
         </p>
-        <h2 id="faq-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-8 text-center text-balance">
+        <h2 id="faq-heading" className="text-3xl sm:text-4xl font-black uppercase text-stone-950 mb-8 text-center text-balance">
           {heading}
         </h2>
         <div className="divide-y divide-stone-200 border-y border-stone-200">

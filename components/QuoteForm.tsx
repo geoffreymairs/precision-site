@@ -16,7 +16,9 @@ interface QuoteFormProps {
 }
 
 const fieldClass =
-  "w-full bg-white border border-stone-200 rounded-lg px-3.5 py-2.5 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent text-sm transition";
+  "w-full bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-2.5 text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-amber-400 focus:border-transparent text-sm transition";
+
+const labelClass = "block text-xs font-bold uppercase tracking-wide text-stone-600 mb-1.5";
 
 export default function QuoteForm({
   defaultJobType = "Not sure / something else",
@@ -57,80 +59,96 @@ export default function QuoteForm({
   return (
     <div
       id="quote"
-      className="scroll-mt-24 bg-white rounded-2xl p-5 sm:p-6 shadow-2xl ring-1 ring-stone-100"
+      className="scroll-mt-28 relative bg-white rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-stone-200 overflow-hidden"
     >
-      <h2 className="text-2xl font-extrabold text-stone-900 mb-4 text-balance">{heading}</h2>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <div className="grid grid-cols-2 gap-3">
+      <div className="h-1.5 bg-amber-500" aria-hidden="true" />
+      <div className="p-5 sm:p-7">
+        <div className="flex items-start justify-between gap-3 mb-5">
           <div>
-            <label htmlFor={`${idPrefix}-name`} className="block text-xs font-semibold text-stone-700 mb-1">
-              Name <span className="text-amber-600">*</span>
-            </label>
-            <input id={`${idPrefix}-name`} name="name" type="text" required autoComplete="name" className={fieldClass} />
+            <h2 className="text-2xl sm:text-[1.7rem] font-black uppercase text-stone-950 text-balance">{heading}</h2>
+            <p className="text-sm text-stone-500 mt-1">No obligation. Usually same-day reply.</p>
           </div>
-          <div>
-            <label htmlFor={`${idPrefix}-phone`} className="block text-xs font-semibold text-stone-700 mb-1">
-              Phone <span className="text-amber-600">*</span>
-            </label>
-            <input id={`${idPrefix}-phone`} name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={fieldClass} />
-          </div>
+          <span className="flex-shrink-0 bg-stone-950 text-amber-400 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+            Free
+          </span>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor={`${idPrefix}-address`} className="block text-xs font-semibold text-stone-700 mb-1">
-              Address
-            </label>
-            <input id={`${idPrefix}-address`} name="address" type="text" autoComplete="street-address" placeholder="e.g. 12 Gloucester St, Taradale" className={fieldClass} />
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor={`${idPrefix}-name`} className={labelClass}>
+                Name <span className="text-amber-600">*</span>
+              </label>
+              <input id={`${idPrefix}-name`} name="name" type="text" required autoComplete="name" className={fieldClass} />
+            </div>
+            <div>
+              <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
+                Phone <span className="text-amber-600">*</span>
+              </label>
+              <input id={`${idPrefix}-phone`} name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={fieldClass} />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor={`${idPrefix}-address`} className={labelClass}>
+                Address
+              </label>
+              <input id={`${idPrefix}-address`} name="address" type="text" autoComplete="street-address" placeholder="e.g. 12 Gloucester St, Taradale" className={fieldClass} />
+            </div>
+            <div>
+              <label htmlFor={`${idPrefix}-job`} className={labelClass}>
+                Job type
+              </label>
+              <select id={`${idPrefix}-job`} name="job_type" defaultValue={defaultJobType} className={fieldClass}>
+                {((jobTypes as readonly JobType[]).includes(defaultJobType)
+                  ? jobTypes
+                  : [defaultJobType, ...jobTypes]
+                ).map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div>
-            <label htmlFor={`${idPrefix}-job`} className="block text-xs font-semibold text-stone-700 mb-1">
-              Job type
+            <label htmlFor={`${idPrefix}-message`} className={labelClass}>
+              Message
             </label>
-            <select id={`${idPrefix}-job`} name="job_type" defaultValue={defaultJobType} className={fieldClass}>
-              {((jobTypes as readonly JobType[]).includes(defaultJobType)
-                ? jobTypes
-                : [defaultJobType, ...jobTypes]
-              ).map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
+            <textarea
+              id={`${idPrefix}-message`}
+              name="message"
+              rows={3}
+              placeholder="Tell us a bit about the job, size, access and timing"
+              className={`${fieldClass} resize-none`}
+            />
           </div>
-        </div>
-        <div>
-          <label htmlFor={`${idPrefix}-message`} className="block text-xs font-semibold text-stone-700 mb-1">
-            Message
-          </label>
-          <textarea
-            id={`${idPrefix}-message`}
-            name="message"
-            rows={3}
-            placeholder="Tell us a bit about the job, size, access and timing"
-            className={`${fieldClass} resize-none`}
-          />
-        </div>
 
-        {status === "error" && (
-          <p role="alert" className="text-red-600 text-sm text-center">
-            Something went wrong, please try again or call Billy directly.
+          {status === "error" && (
+            <p role="alert" className="text-red-600 text-sm text-center">
+              Something went wrong, please try again or call Billy directly.
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="group w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 rounded-lg text-base sm:text-lg transition-colors"
+          >
+            {status === "loading" ? "Sending..." : "Get My Free Quote"}
+            {status !== "loading" && (
+              <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            )}
+          </button>
+          <p className="text-sm text-stone-500 text-center">
+            Prefer to talk? Call Billy on{" "}
+            <a href={PHONE_TEL} className="text-stone-950 font-bold underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-amber-600 whitespace-nowrap">
+              {PHONE_DISPLAY}
+            </a>
           </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full bg-amber-500 hover:bg-amber-400 active:bg-amber-600 disabled:opacity-60 text-white font-bold py-3.5 rounded-lg text-lg transition-colors shadow-md"
-        >
-          {status === "loading" ? "Sending..." : "Get My Free Quote"}
-        </button>
-        <p className="text-sm text-stone-500 text-center">
-          Usually same-day reply. Call Billy on{" "}
-          <a href={PHONE_TEL} className="text-amber-600 font-semibold hover:underline whitespace-nowrap">
-            {PHONE_DISPLAY}
-          </a>
-        </p>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

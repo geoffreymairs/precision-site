@@ -2,6 +2,36 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-archivo);
+}
+
+/*
+  Construction-yellow accent. The existing site uses Tailwind's amber scale
+  everywhere, so re-tuning it here upgrades every page consistently.
+  amber-600/700 are darkened so they stay readable as text on white.
+*/
+@theme {
+  --color-amber-50: #fffbea;
+  --color-amber-100: #fff3c2;
+  --color-amber-200: #ffe68a;
+  --color-amber-300: #ffd84a;
+  --color-amber-400: #ffcd1f;
+  --color-amber-500: #ffc20e;
+  --color-amber-600: #8a6400;
+  --color-amber-700: #6b4d00;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 html {
@@ -12,6 +42,29 @@ body {
   background: #ffffff;
   color: #1c1917;
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  line-height: 1.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Dark, subtle scrollbar for the thumbnail strips so it blends into the black section */

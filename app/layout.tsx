@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Geist } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
@@ -14,6 +14,16 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0c0a09",
+};
+
 export const metadata: Metadata = {
   title: "Excavation & Earthworks Napier & Hastings | Precision Digger Worx",
   description:
@@ -24,7 +34,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} antialiased`}>
+    <html lang="en" className={`${geist.variable} ${archivo.variable} bg-white antialiased`}>
       <head>
         {/* Google Tag Manager */}
         <Script id="gtm" strategy="beforeInteractive">

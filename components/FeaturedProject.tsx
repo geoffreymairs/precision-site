@@ -99,7 +99,7 @@ export default function FeaturedProject({
                     onClick={() => switchPhase(p)}
                     className={`px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wider transition-colors ${
                       phase === p
-                        ? "bg-amber-500 text-white"
+                        ? "bg-amber-500 text-stone-950"
                         : "text-stone-300 hover:text-white"
                     }`}
                     aria-pressed={phase === p}
@@ -216,7 +216,7 @@ export default function FeaturedProject({
             {/* Call to action */}
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-white font-bold px-8 py-4 rounded-lg text-lg transition-colors"
+              className="mt-8 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-8 py-4 rounded-lg text-lg transition-colors"
             >
               Get a Free Quote
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

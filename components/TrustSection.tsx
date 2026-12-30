@@ -24,14 +24,14 @@ const reviews = [
 
 export default function TrustSection() {
   return (
-    <section aria-labelledby="trust-heading" className="bg-stone-900 py-16 px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="trust-heading" className="bg-stone-950 py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
-            <p className="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-2">
+            <p className="text-amber-400 text-sm font-bold uppercase tracking-[0.18em] mb-3">
               Why choose us
             </p>
-            <h2 id="trust-heading" className="text-2xl sm:text-3xl font-extrabold text-white text-balance">
+            <h2 id="trust-heading" className="text-3xl sm:text-4xl font-black uppercase text-white text-balance">
               A local operator Hawke&apos;s Bay can rely on
             </h2>
           </div>
@@ -50,7 +50,7 @@ export default function TrustSection() {
 
         <ul className="grid gap-4 md:grid-cols-3 mb-8" aria-label="Google reviews">
           {reviews.map((review) => (
-            <li key={review.author} className="flex flex-col bg-stone-800 border border-stone-700 rounded-xl p-6">
+            <li key={review.author} className="flex flex-col bg-stone-900 border border-stone-800 border-t-4 border-t-amber-500 rounded-xl p-6 hover:-translate-y-1 transition-transform duration-300">
               <div className="flex gap-0.5 mb-3" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg key={i} className="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
