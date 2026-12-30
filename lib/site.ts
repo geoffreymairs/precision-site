@@ -7,7 +7,7 @@ export const SITE_URL = "https://www.precisiondiggerworx.com";
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/?api=1&query=Precision+Digger+Worx";
 
 export const navServices = [
-  { label: "Driveway Prep", href: "/services/driveways", image: "/images/422f472a-27f3-40bb-9eb6-d2e7f8d7778a.jpg" },
+  { label: "Driveways", href: "/services/driveways", image: "/images/422f472a-27f3-40bb-9eb6-d2e7f8d7778a.jpg" },
   { label: "Residential Excavation", href: "/services/excavation", image: "/images/excavation1.jpeg" },
   { label: "Land & Section Prep", href: "/services/land-section-prep", image: "/images/IMG20240924151517-scaled.jpg" },
   { label: "Pool Digouts", href: "/services/pool-digouts", image: "/images/excavation7.jpeg" },
@@ -25,7 +25,7 @@ export function relatedServices(...hrefs: string[]) {
 }
 
 export const jobTypes = [
-  "Driveway prep",
+  "Driveways",
   "Residential excavation",
   "Land & section prep",
   "Pool digouts",

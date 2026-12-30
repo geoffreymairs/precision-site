@@ -3,7 +3,7 @@ import QuoteForm from "@/components/QuoteForm";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 const serviceList = [
-  "Driveway prep",
+  "Driveways",
   "Residential excavation",
   "Land & section prep",
   "Pool digouts",

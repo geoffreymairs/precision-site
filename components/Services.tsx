@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const services = [
   {
-    title: "Driveway Prep",
+    title: "Driveways",
     description:
       "Driveway excavation, base preparation and compaction for concrete, gravel and chip seal driveways. A solid base that lasts.",
     image: "/images/422f472a-27f3-40bb-9eb6-d2e7f8d7778a.jpg",
