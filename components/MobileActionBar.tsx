@@ -1,10 +1,27 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { PHONE_TEL } from "@/lib/site";
 
 export default function MobileActionBar() {
   const router = useRouter();
+  const isHome = usePathname() === "/";
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const update = () => setScrolledPastHero(window.scrollY > window.innerHeight * 0.6);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome]);
+
+  const hidden = isHome && !scrolledPastHero;
 
   function goToQuote(e: React.MouseEvent<HTMLAnchorElement>) {
     const target = document.getElementById("quote");
@@ -18,7 +35,13 @@ export default function MobileActionBar() {
   }
 
   return (
-    <div className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-stone-950/95 backdrop-blur border-t border-stone-800 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+    <div
+      inert={hidden}
+      aria-hidden={hidden}
+      className={`md:hidden fixed inset-x-0 bottom-0 z-50 bg-stone-950/95 backdrop-blur border-t border-stone-800 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        hidden ? "translate-y-full" : "translate-y-0"
+      }`}
+    >
       <div className="grid grid-cols-2 gap-2">
         <a
           href={PHONE_TEL}
