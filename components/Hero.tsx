@@ -90,7 +90,7 @@ export default function Hero() {
               </a>
               <a
                 href="#services"
-                className="hidden sm:inline-flex items-center justify-center gap-2 border-2 border-stone-600 hover:border-amber-400 hover:text-amber-400 text-white font-bold px-6 py-4 rounded-lg transition-colors"
+                className="hidden sm:inline-flex items-center justify-center gap-2 border-2 border-white bg-white text-stone-950 hover:bg-stone-200 hover:border-stone-200 font-bold px-6 py-4 rounded-lg transition-colors"
               >
                 View services
               </a>
