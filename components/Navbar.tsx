@@ -12,7 +12,6 @@ const linkBase =
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [dropdownClosed, setDropdownClosed] = useState(false);
   const pathname = usePathname();
@@ -22,6 +21,22 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const close = () => setMobileOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
+  }, [mobileOpen]);
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
@@ -33,20 +48,24 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-stone-950/95 backdrop-blur-md border-b transition-all duration-300 ${
+      className={`sticky top-0 z-50 border-b transition-[border-color,box-shadow] duration-300 ${
         scrolled ? "border-stone-800 shadow-lg shadow-black/30" : "border-transparent"
+      } ${
+        mobileOpen
+          ? "max-md:fixed max-md:inset-0 max-md:z-[70] max-md:flex max-md:flex-col bg-stone-950 md:bg-stone-950/95 md:backdrop-blur-md"
+          : "bg-stone-950/95 backdrop-blur-md"
       }`}
     >
-      <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8 max-md:flex max-md:flex-col max-md:flex-1 max-md:min-h-0">
         <div
-          className={`flex items-center justify-between gap-4 transition-all duration-300 ${
+          className={`flex flex-shrink-0 items-center justify-between gap-4 transition-all duration-300 ${
             scrolled ? "h-16" : "h-16 lg:h-24"
           }`}
         >
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 flex-shrink-0"
+            className="flex items-center gap-2 sm:gap-3 min-w-0"
             onClick={() => setMobileOpen(false)}
           >
             <Image
@@ -62,7 +81,7 @@ export default function Navbar() {
   <span className="font-display font-extrabold uppercase text-white text-sm sm:text-lg leading-none sm:leading-none tracking-tight">
   Precision Digger Worx
   </span>
-  <span className="hidden sm:flex justify-between text-sm leading-none font-semibold uppercase tracking-[0.13em] text-amber-400 mt-2.5">
+  <span className="hidden sm:flex justify-between text-sm leading-none font-semibold uppercase tracking-[0.13em] text-amber-400 mt-1.5">
   <span>Excavation</span>
   <span aria-hidden="true">·</span>
   <span>Hawke&apos;s Bay</span>
@@ -121,17 +140,17 @@ export default function Navbar() {
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-shrink-0 items-center gap-1 sm:gap-2">
             <a
               href="tel:0226491618"
               aria-label="Call Billy on 022 649 1618"
-              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm px-4 py-2.5 rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm px-3 min-[400px]:px-4 py-2.5 rounded-md transition-colors whitespace-nowrap"
             >
               <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2}
                   d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span className="sm:hidden">Call</span>
+              <span className="hidden min-[400px]:inline sm:hidden">Call</span>
               <span className="hidden sm:inline">Call 022 649 1618</span>
             </a>
 
@@ -140,7 +159,8 @@ export default function Navbar() {
               type="button"
               className="md:hidden p-2 rounded-md text-white hover:bg-stone-800 transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-controls="mobile-menu"
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
@@ -158,72 +178,74 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <nav aria-label="Mobile" className="md:hidden border-t border-stone-800 py-3 flex flex-col gap-1 max-h-[calc(100vh-7rem)] overflow-y-auto">
-            <Link
-              href="/"
-              className="block px-3 py-3 rounded-md text-white font-semibold uppercase tracking-wide text-sm hover:bg-stone-800 hover:text-amber-400 transition-colors"
-              onClick={() => setMobileOpen(false)}
-            >
-              Home
-            </Link>
-
-            {/* Services accordion */}
-            <div>
-              <button
-                type="button"
-                aria-expanded={mobileServicesOpen}
-                className="flex items-center justify-between w-full px-3 py-3 rounded-md text-white font-semibold uppercase tracking-wide text-sm hover:bg-stone-800 hover:text-amber-400 transition-colors"
-                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            className="md:hidden flex-1 min-h-0 flex flex-col border-t border-stone-800 overflow-y-auto overscroll-contain"
+          >
+            <div className="flex flex-col py-2">
+              <Link
+                href="/"
+                aria-current={pathname === "/" ? "page" : undefined}
+                className={`px-1 py-2.5 font-display font-extrabold uppercase tracking-tight text-lg transition-colors hover:text-amber-400 ${
+                  pathname === "/" ? "text-amber-400" : "text-white"
+                }`}
+                onClick={() => setMobileOpen(false)}
               >
-                Services
-                <svg
-                  className={`w-4 h-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {mobileServicesOpen && (
-                <div className="ml-3 mt-1 flex flex-col gap-0.5 border-l-2 border-amber-500/60 pl-2">
+                Home
+              </Link>
+
+              <div className="py-2">
+                <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">Services</p>
+                <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 border-t border-stone-800">
                   {serviceLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`px-3 py-2.5 rounded-md text-sm transition-colors hover:bg-stone-800 hover:text-amber-400 ${
-                        isActive(link.href) ? "text-amber-400" : "text-stone-300"
-                      }`}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
+                    <li key={link.href} className="border-b border-stone-800">
+                      <Link
+                        href={link.href}
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                        className={`flex items-center gap-2 px-1 py-2.5 text-[15px] leading-snug font-medium transition-colors hover:text-amber-400 ${
+                          isActive(link.href) ? "text-amber-400" : "text-stone-200"
+                        }`}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        <span aria-hidden="true" className="w-1.5 h-1.5 flex-shrink-0 bg-amber-500" />
+                        {link.label}
+                      </Link>
+                    </li>
                   ))}
-                </div>
-              )}
+                </ul>
+              </div>
+
+              {[
+                { href: "/gallery", label: "Gallery" },
+                { href: "/contact", label: "Contact" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={`px-1 py-2.5 font-display font-extrabold uppercase tracking-tight text-lg transition-colors hover:text-amber-400 ${
+                    pathname === link.href ? "text-amber-400" : "text-white"
+                  }`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
 
-            <Link
-              href="/gallery"
-              className="block px-3 py-3 rounded-md text-white font-semibold uppercase tracking-wide text-sm hover:bg-stone-800 hover:text-amber-400 transition-colors"
-              onClick={() => setMobileOpen(false)}
-            >
-              Gallery
-            </Link>
-            <Link
-              href="/contact"
-              className="block px-3 py-3 rounded-md text-white font-semibold uppercase tracking-wide text-sm hover:bg-stone-800 hover:text-amber-400 transition-colors"
-              onClick={() => setMobileOpen(false)}
-            >
-              Contact
-            </Link>
-            <a
-              href="tel:0226491618"
-              className="mt-2 flex items-center justify-center gap-2 bg-amber-500 text-stone-950 font-bold py-3 rounded-md"
-            >
-              Call Billy 022 649 1618
-            </a>
+            <div className="mt-auto pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              <a
+                href="tel:0226491618"
+                className="flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold py-3.5 rounded-md transition-colors"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2}
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                Call Billy 022 649 1618
+              </a>
+            </div>
           </nav>
         )}
       </div>

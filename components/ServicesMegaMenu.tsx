@@ -38,9 +38,7 @@ export default function ServicesMegaMenu({ isActive, onNavigate }: Props) {
                     href={service.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`group/tile relative flex aspect-[4/5] overflow-hidden bg-stone-800 ring-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                      active ? "ring-amber-500" : "ring-stone-800 hover:ring-amber-500/70"
-                    }`}
+                    className="group/tile relative flex aspect-[4/5] overflow-hidden bg-stone-800 ring-1 ring-stone-800 hover:ring-amber-500/70 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     <Image
                       src={service.image}
@@ -61,9 +59,7 @@ export default function ServicesMegaMenu({ isActive, onNavigate }: Props) {
                       </span>
                     </span>
                     <span
-                      className={`absolute bottom-0 left-0 h-1 bg-amber-500 transition-all duration-300 ${
-                        active ? "w-full" : "w-0 group-hover/tile:w-full"
-                      }`}
+                      className="absolute bottom-0 left-0 h-1 w-0 bg-amber-500 transition-all duration-300 group-hover/tile:w-full group-focus-visible/tile:w-full"
                       aria-hidden="true"
                     />
                   </Link>
@@ -84,9 +80,7 @@ export default function ServicesMegaMenu({ isActive, onNavigate }: Props) {
                     href={service.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`group/item flex items-center justify-between gap-3 py-2 text-sm transition-colors hover:text-amber-400 ${
-                      active ? "text-amber-400" : "text-stone-300"
-                    }`}
+                    className="group/item flex items-center justify-between gap-3 py-2 text-sm text-stone-300 transition-colors hover:text-amber-400"
                   >
                     {service.label}
                     <svg className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all group-hover/item:opacity-100 group-hover/item:translate-x-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
