@@ -97,7 +97,7 @@ export default function Gallery() {
                 Our Work
               </p>
               <h2 className="text-4xl sm:text-5xl font-black uppercase text-white">
-                Recent Projects
+                  Recent <span className="text-amber-400">Projects</span>
               </h2>
             </div>
             <p className="text-stone-400 text-lg leading-relaxed lg:pb-1 text-pretty">

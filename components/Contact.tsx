@@ -48,7 +48,7 @@ export default function Contact() {
               Get in Touch
             </p>
             <h2 className="text-4xl sm:text-5xl font-black uppercase text-stone-950 mb-5 text-balance">
-              Talk to Us About Your Project
+              Talk to Us About <span className="text-amber-600">Your Project</span>
             </h2>
             <p className="text-stone-600 text-lg leading-relaxed mb-10">
               We provide expert digger services across Napier, Hastings, and the

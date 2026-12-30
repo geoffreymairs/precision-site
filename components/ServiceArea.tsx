@@ -8,7 +8,8 @@ export default function ServiceArea() {
           Service area
         </p>
         <h2 id="area-heading" className="text-3xl sm:text-4xl font-black uppercase text-stone-950 mb-4 text-balance">
-          Digger work across Napier, Hastings and wider Hawke&apos;s Bay
+          Digger work across{" "}
+          <span className="text-amber-600">Napier, Hastings and wider Hawke&apos;s Bay</span>
         </h2>
         <p className="text-stone-600 text-lg leading-relaxed mb-6 text-pretty">
           Based in Puketapu, Billy covers homes, lifestyle blocks, farms and building sites right

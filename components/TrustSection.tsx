@@ -32,7 +32,7 @@ export default function TrustSection() {
               Why choose us
             </p>
             <h2 id="trust-heading" className="text-3xl sm:text-4xl font-black uppercase text-white text-balance">
-              A local operator Hawke&apos;s Bay can rely on
+              A local operator <span className="text-amber-400">Hawke&apos;s Bay can rely on</span>
             </h2>
           </div>
           <a

@@ -88,7 +88,7 @@ export default function Services() {
               What We Do
             </p>
             <h2 className="text-4xl sm:text-5xl font-black uppercase text-stone-950">
-              Our Services
+                  Our <span className="text-amber-600">Services</span>
             </h2>
           </div>
           <p className="text-stone-600 text-lg leading-relaxed lg:pb-1 text-pretty">
