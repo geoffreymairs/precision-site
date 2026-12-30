@@ -56,13 +56,15 @@ export default function Navbar() {
                 scrolled ? "w-10 h-10" : "w-10 h-10 lg:w-16 lg:h-16"
               }`}
             />
-            <span className="flex flex-col leading-none">
-              <span className="font-display font-extrabold uppercase text-white text-sm sm:text-lg tracking-tight">
-                Precision Digger Worx
-              </span>
-              <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400 mt-1">
-                Excavation · Hawke&apos;s Bay
-              </span>
+  <span className="flex w-fit flex-col leading-none">
+  <span className="font-display font-extrabold uppercase text-white text-sm sm:text-lg tracking-tight">
+  Precision Digger Worx
+  </span>
+  <span className="hidden sm:flex justify-between text-[11px] font-semibold uppercase tracking-widest text-amber-400 mt-1">
+  <span>Excavation</span>
+  <span aria-hidden="true">·</span>
+  <span>Hawke&apos;s Bay</span>
+  </span>
             </span>
           </Link>
 

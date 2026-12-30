@@ -59,7 +59,7 @@ export default function QuoteForm({
   return (
     <div
       id="quote"
-      className="scroll-mt-28 relative bg-white border-2 border-stone-950 shadow-hard"
+      className="scroll-mt-28 relative bg-white border-2 border-stone-950 shadow-[10px_10px_0_0_var(--color-stone-950)]"
     >
       <div className="p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3 mb-5">
@@ -131,7 +131,7 @@ export default function QuoteForm({
           <button
             type="submit"
             disabled={status === "loading"}
-            className="group w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 text-base sm:text-lg shadow-hard-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+            className="group w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 text-base sm:text-lg shadow-[5px_5px_0_0_var(--color-stone-950)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
           >
             {status === "loading" ? "Sending..." : "Get My Free Quote"}
             {status !== "loading" && (

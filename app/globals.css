@@ -57,14 +57,6 @@ html {
   box-decoration-break: clone;
 }
 
-@utility shadow-hard {
-  box-shadow: 8px 8px 0 0 var(--color-stone-950);
-}
-
-@utility shadow-hard-sm {
-  box-shadow: 5px 5px 0 0 var(--color-stone-950);
-}
-
 body {
   background: #ffffff;
   color: #1c1917;
