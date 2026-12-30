@@ -40,12 +40,8 @@ function FooterCta() {
   return (
     <section
       aria-labelledby="footer-cta-heading"
-      className="relative overflow-hidden bg-stone-900 border-t-4 border-amber-500"
+      className="relative bg-stone-900"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[repeating-linear-gradient(135deg,#fff_0_1px,transparent_1px_14px)]"
-      />
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 text-amber-400 font-bold uppercase text-xs tracking-[0.2em] mb-4">

@@ -103,14 +103,14 @@ export default function Contact() {
           </div>
 
           {/* Right - form */}
-          <div className="bg-white rounded-2xl ring-1 ring-stone-200 shadow-xl overflow-hidden border-t-[6px] border-amber-500 p-6 sm:p-8">
+          <div className="bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8">
             <h3 className="text-2xl font-black uppercase text-stone-950 mb-6">Send Us a Message</h3>
 
             <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="c-name" className="block text-sm font-semibold text-stone-700 mb-1.5">
-                      Name <span className="text-amber-600">*</span>
+                      Name <span className="text-stone-400">*</span>
                     </label>
                     <input
                       id="c-name"
@@ -118,12 +118,12 @@ export default function Contact() {
                       name="name"
                       placeholder="Your full name"
                       required
-                      className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+                      className="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/40 transition"
                     />
                   </div>
                   <div>
                     <label htmlFor="c-phone" className="block text-sm font-semibold text-stone-700 mb-1.5">
-                      Phone <span className="text-amber-600">*</span>
+                      Phone <span className="text-stone-400">*</span>
                     </label>
                     <input
                       id="c-phone"
@@ -131,7 +131,7 @@ export default function Contact() {
                       name="phone"
                       placeholder="Your phone number"
                       required
-                      className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+                      className="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/40 transition"
                     />
                   </div>
                 </div>
@@ -145,13 +145,13 @@ export default function Contact() {
                     type="email"
                     name="email"
                     placeholder="your@email.com"
-                    className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+                    className="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/40 transition"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="c-message" className="block text-sm font-semibold text-stone-700 mb-1.5">
-                    Message <span className="text-amber-600">*</span>
+                    Message <span className="text-stone-400">*</span>
                   </label>
                   <textarea
                     id="c-message"
@@ -159,7 +159,7 @@ export default function Contact() {
                     rows={5}
                     placeholder="Describe your project or what you need..."
                     required
-                    className="w-full bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition resize-none"
+                    className="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-stone-900 placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/40 transition resize-none"
                   />
                 </div>
 

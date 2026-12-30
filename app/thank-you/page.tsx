@@ -34,7 +34,7 @@ export default function ThankYouPage() {
         <div className="border-t border-stone-200 mb-10" />
 
         {/* Phone CTA */}
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-10">
+        <div className="bg-white border border-stone-200 rounded-xl shadow-sm p-6 mb-10">
           <p className="text-stone-700 font-semibold mb-1">Need to talk now?</p>
           <p className="text-stone-500 text-sm mb-4">Call Billy directly for a faster response.</p>
           <a

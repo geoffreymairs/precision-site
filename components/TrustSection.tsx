@@ -50,7 +50,7 @@ export default function TrustSection() {
 
         <ul className="grid gap-4 md:grid-cols-3 mb-8" aria-label="Google reviews">
           {reviews.map((review) => (
-            <li key={review.author} className="flex flex-col bg-stone-900 border border-stone-800 border-t-4 border-t-amber-500 rounded-xl p-6 hover:-translate-y-1 transition-transform duration-300">
+            <li key={review.author} className="flex flex-col bg-stone-900 border border-stone-800 rounded-xl p-6 hover:-translate-y-1 transition-transform duration-300">
               <div className="flex gap-0.5 mb-3" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg key={i} className="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">

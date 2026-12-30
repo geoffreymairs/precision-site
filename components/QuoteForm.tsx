@@ -16,7 +16,7 @@ interface QuoteFormProps {
 }
 
 const fieldClass =
-  "w-full bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-2.5 text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-amber-400 focus:border-transparent text-sm transition";
+  "w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 text-stone-900 placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/40 text-sm transition";
 
 const labelClass = "block text-xs font-bold uppercase tracking-wide text-stone-600 mb-1.5";
 
@@ -59,9 +59,8 @@ export default function QuoteForm({
   return (
     <div
       id="quote"
-      className="scroll-mt-28 relative bg-white rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-stone-200 overflow-hidden"
+      className="scroll-mt-28 relative bg-white rounded-xl border border-stone-200 shadow-lg shadow-black/20 overflow-hidden"
     >
-      <div className="h-1.5 bg-amber-500" aria-hidden="true" />
       <div className="p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3 mb-5">
           <div>
@@ -76,13 +75,13 @@ export default function QuoteForm({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor={`${idPrefix}-name`} className={labelClass}>
-                Name <span className="text-amber-600">*</span>
+                Name <span className="text-stone-400">*</span>
               </label>
               <input id={`${idPrefix}-name`} name="name" type="text" required autoComplete="name" className={fieldClass} />
             </div>
             <div>
               <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
-                Phone <span className="text-amber-600">*</span>
+                Phone <span className="text-stone-400">*</span>
               </label>
               <input id={`${idPrefix}-phone`} name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={fieldClass} />
             </div>
