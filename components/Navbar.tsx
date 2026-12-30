@@ -35,7 +35,7 @@ export default function Navbar() {
         scrolled ? "border-stone-800 shadow-lg shadow-black/30" : "border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div
           className={`flex items-center justify-between gap-4 transition-all duration-300 ${
             scrolled ? "h-16" : "h-16 lg:h-24"
@@ -57,10 +57,10 @@ export default function Navbar() {
               }`}
             />
   <span className="flex w-fit flex-col leading-none">
-  <span className="font-display font-extrabold uppercase text-white text-sm sm:text-lg tracking-tight">
+  <span className="font-display font-extrabold uppercase text-white text-sm sm:text-lg leading-none sm:leading-none tracking-tight">
   Precision Digger Worx
   </span>
-  <span className="hidden sm:flex justify-between text-sm font-semibold uppercase tracking-[0.13em] text-amber-400 mt-1.5">
+  <span className="hidden sm:flex justify-between text-sm leading-none font-semibold uppercase tracking-[0.13em] text-amber-400 mt-2.5">
   <span>Excavation</span>
   <span aria-hidden="true">·</span>
   <span>Hawke&apos;s Bay</span>

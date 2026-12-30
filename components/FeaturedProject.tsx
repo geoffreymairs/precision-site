@@ -85,7 +85,7 @@ export default function FeaturedProject({
 
   return (
     <section className="relative block w-full shrink-0 bg-stone-950 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="w-full max-w-5xl mx-auto">
+      <div className="w-full max-w-6xl mx-auto">
         <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[1.25fr_0.9fr] gap-7 lg:gap-10 items-start">
 
           {/* Gallery - 60% on desktop */}
