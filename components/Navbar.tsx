@@ -60,7 +60,7 @@ export default function Navbar() {
   <span className="font-display font-extrabold uppercase text-white text-sm sm:text-lg tracking-tight">
   Precision Digger Worx
   </span>
-  <span className="hidden sm:flex justify-between text-[11px] font-semibold uppercase tracking-widest text-amber-400 mt-1">
+  <span className="hidden sm:flex justify-between text-sm font-semibold uppercase tracking-[0.13em] text-amber-400 mt-1.5">
   <span>Excavation</span>
   <span aria-hidden="true">·</span>
   <span>Hawke&apos;s Bay</span>
