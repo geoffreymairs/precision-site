@@ -104,7 +104,7 @@ export default function Footer() {
                   alt="Precision Digger Worx logo"
                   width={76}
                   height={76}
-                  className="rounded-full ring-2 ring-amber-500 ring-offset-4 ring-offset-stone-950"
+                  className="rounded-full ring-2 ring-amber-500"
                 />
                 <div>
                   <p className="font-display text-white font-extrabold uppercase text-2xl leading-none tracking-tight">
