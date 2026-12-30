@@ -140,7 +140,7 @@ export default function Footer() {
                       href={s.href}
                       className="group inline-flex items-center gap-2.5 text-sm text-stone-300 hover:text-white transition-colors"
                     >
-                      <ArrowIcon className="size-3.5 text-amber-500 transition-transform duration-200 group-hover:translate-x-1" />
+                      <span aria-hidden="true" className="size-1 shrink-0 bg-amber-500" />
                       <span className="border-b border-transparent group-hover:border-amber-500/60 transition-colors">
                         {s.label}
                       </span>
