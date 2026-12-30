@@ -45,7 +45,7 @@ export default function Hero() {
           className="object-cover object-[60%_center]"
           preload
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-950/85 to-stone-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-950/85 to-stone-950/40 lg:from-stone-950/95 lg:from-15% lg:via-stone-950/55 lg:via-50% lg:to-stone-950/5" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stone-950 to-transparent" />
       </div>
 
