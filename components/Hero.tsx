@@ -34,7 +34,7 @@ export const trustIndicators = [
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-stone-950">
+    <section className="relative isolate overflow-hidden bg-stone-950 lg:flex lg:flex-col lg:h-[calc(100svh-133px)] lg:min-h-[600px]">
       <div className="absolute inset-0 -z-10">
         <Image
           src="/images/IMG20240924151517-scaled.jpg"
@@ -49,14 +49,14 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stone-950 to-transparent" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-12 items-center">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16 lg:flex-1 lg:min-h-0 lg:flex lg:items-center lg:py-[3vh]">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-12 items-center">
           <div className="animate-rise">
             <p className="inline-flex items-center gap-2 bg-amber-500/10 ring-1 ring-amber-500/40 text-amber-400 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] px-3 py-1.5 rounded-none mb-5">
               <span className="w-1.5 h-1.5 rounded-none bg-amber-400" aria-hidden="true" />
               Napier · Hastings · Hawke&apos;s Bay
             </p>
-            <h1 className="font-black uppercase text-white text-[2.6rem] sm:text-6xl xl:text-7xl mb-6 text-balance">
+            <h1 className="font-black uppercase text-white text-[2.6rem] sm:text-6xl lg:text-[clamp(2.75rem,7vh,4.5rem)] mb-6 lg:mb-[2.5vh] text-balance">
               Excavation &amp; Earthworks,{" "}
               <span className="text-amber-400">Napier &amp; Hastings</span>
             </h1>
@@ -96,7 +96,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <ul className="hidden sm:grid grid-cols-2 gap-x-6 gap-y-2.5 mt-9 max-w-lg" aria-label="Key services">
+            <ul className="hidden sm:grid lg:hidden lg:[@media(min-height:900px)]:grid grid-cols-2 gap-x-6 gap-y-2.5 mt-9 lg:mt-[3vh] max-w-lg" aria-label="Key services">
               {serviceList.map((service) => (
                 <li key={service} className="flex items-center gap-3 text-stone-200 text-[15px]">
                   <span className="w-5 h-5 rounded-none bg-amber-500 flex items-center justify-center flex-shrink-0">
@@ -117,12 +117,12 @@ export default function Hero() {
       </div>
 
       {/* Trust indicators */}
-      <div className="border-t border-stone-800 bg-stone-950/80 backdrop-blur-sm">
+      <div className="shrink-0 border-t border-stone-800 bg-stone-950/80 backdrop-blur-sm">
         <ul className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4" aria-label="About Precision Digger Worx">
           {trustIndicators.map((item, i) => (
             <li
               key={item.label}
-              className={`flex items-center gap-3 py-5 lg:py-6 ${i % 2 === 1 ? "pl-4 border-l border-stone-800" : "pr-4"} ${
+              className={`flex items-center gap-3 py-5 lg:py-[2vh] ${i % 2 === 1 ? "pl-4 border-l border-stone-800" : "pr-4"} ${
                 i > 0 ? "lg:pl-6 lg:border-l lg:border-stone-800" : ""
               } ${i < 2 ? "border-b border-stone-800 lg:border-b-0" : ""}`}
             >
