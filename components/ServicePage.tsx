@@ -100,7 +100,7 @@ export default function ServicePage({
               <ul className="space-y-3 mb-10">
                 {bullets.map((point) => (
                   <li key={point} className="flex items-start gap-3">
-                    <span className="mt-1 w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center flex-shrink-0">
+                    <span className="mt-1 w-5 h-5 rounded-none bg-amber-500 flex items-center justify-center flex-shrink-0">
                       <svg className="w-3 h-3 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                       </svg>
@@ -188,7 +188,7 @@ export default function ServicePage({
                   href={s.href}
                   className="flex items-center gap-2 bg-white border border-stone-200 hover:border-amber-400 hover:underline hover:decoration-amber-500 hover:decoration-2 hover:underline-offset-4 text-stone-700 font-medium px-4 py-2.5 rounded-lg text-sm transition-colors"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  <span className="w-1.5 h-1.5 rounded-none bg-amber-500" />
                   {s.label}
                 </Link>
               ))}

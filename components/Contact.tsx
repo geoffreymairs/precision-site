@@ -103,7 +103,7 @@ export default function Contact() {
           </div>
 
           {/* Right - form */}
-          <div className="bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8">
+          <div className="bg-white border-2 border-stone-950 shadow-hard p-6 sm:p-8">
             <h3 className="text-2xl font-black uppercase text-stone-950 mb-6">Send Us a Message</h3>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -170,7 +170,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 rounded-lg text-lg transition-colors"
+                  className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 text-lg shadow-hard-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
                 >
                   {status === "loading" ? "Sending…" : "Send Message"}
                 </button>

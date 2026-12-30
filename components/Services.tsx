@@ -128,7 +128,7 @@ export default function Services() {
                 </p>
                 <p className="mt-5 flex items-center justify-between text-stone-950 text-sm font-bold uppercase tracking-wide">
                   Learn more
-                  <span className="w-9 h-9 rounded-full bg-stone-100 group-hover:bg-amber-500 flex items-center justify-center transition-colors">
+                  <span className="w-9 h-9 rounded-none bg-stone-100 group-hover:bg-amber-500 flex items-center justify-center transition-colors">
                     <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>

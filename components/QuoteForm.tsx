@@ -59,7 +59,7 @@ export default function QuoteForm({
   return (
     <div
       id="quote"
-      className="scroll-mt-28 relative bg-white rounded-xl border border-stone-200 shadow-lg shadow-black/20 overflow-hidden"
+      className="scroll-mt-28 relative bg-white border-2 border-stone-950 shadow-hard"
     >
       <div className="p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3 mb-5">
@@ -67,7 +67,7 @@ export default function QuoteForm({
             <h2 className="text-2xl sm:text-[1.7rem] font-black uppercase text-stone-950 text-balance">{heading}</h2>
             <p className="text-sm text-stone-500 mt-1">No obligation. Usually same-day reply.</p>
           </div>
-          <span className="flex-shrink-0 bg-stone-950 text-amber-400 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+          <span className="flex-shrink-0 bg-stone-950 text-amber-400 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-none">
             Free
           </span>
         </div>
@@ -131,7 +131,7 @@ export default function QuoteForm({
           <button
             type="submit"
             disabled={status === "loading"}
-            className="group w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 rounded-lg text-base sm:text-lg transition-colors"
+            className="group w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-stone-950 font-extrabold uppercase tracking-wide py-4 text-base sm:text-lg shadow-hard-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
           >
             {status === "loading" ? "Sending..." : "Get My Free Quote"}
             {status !== "loading" && (

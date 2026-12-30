@@ -92,12 +92,12 @@ export default function FeaturedProject({
           <div className="min-w-0">
             {/* Before / After toggle */}
             {hasBefore && (
-              <div className="inline-flex p-1 rounded-full bg-stone-800 mb-4">
+              <div className="inline-flex p-1 rounded-none bg-stone-800 mb-4">
                 {(["before", "after"] as Phase[]).map((p) => (
                   <button
                     key={p}
                     onClick={() => switchPhase(p)}
-                    className={`px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wider transition-colors ${
+                    className={`px-6 py-2 rounded-none text-sm font-bold uppercase tracking-wider transition-colors ${
                       phase === p
                         ? "bg-amber-500 text-stone-950"
                         : "text-stone-300 hover:text-white"
@@ -127,7 +127,7 @@ export default function FeaturedProject({
               />
 
               {hasBefore && (
-                <span className="absolute top-4 left-4 bg-stone-900/80 text-amber-400 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">
+                <span className="absolute top-4 left-4 bg-stone-900/80 text-amber-400 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-none">
                   {phase}
                 </span>
               )}
@@ -135,7 +135,7 @@ export default function FeaturedProject({
               <button
                 onClick={prev}
                 aria-label="Previous image"
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 rounded-full p-2.5 transition-colors"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 rounded-none p-2.5 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -144,14 +144,14 @@ export default function FeaturedProject({
               <button
                 onClick={next}
                 aria-label="Next image"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 rounded-full p-2.5 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 rounded-none p-2.5 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
 
-              <div className="absolute bottom-3 right-3 bg-black/50 text-white/80 text-xs px-2.5 py-1 rounded-full">
+              <div className="absolute bottom-3 right-3 bg-black/50 text-white/80 text-xs px-2.5 py-1 rounded-none">
                 {index + 1} / {activeImages.length}
               </div>
             </div>
@@ -206,7 +206,7 @@ export default function FeaturedProject({
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="bg-stone-800 text-stone-200 text-sm font-medium px-3 py-1.5 rounded-full"
+                  className="bg-stone-800 text-stone-200 text-sm font-medium px-3 py-1.5 rounded-none"
                 >
                   {tag}
                 </span>
